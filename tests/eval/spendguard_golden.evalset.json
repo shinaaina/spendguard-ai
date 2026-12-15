@@ -1,0 +1,365 @@
+{
+  "eval_set_id": "spendguard_golden_evalset_v1",
+  "name": "SpendGuard AI Golden Capstone Evaluation Suite",
+  "description": "End-to-end golden evaluation suite covering all 6 synthetic cloud FinOps/SecOps incident response scenarios.",
+  "eval_cases": [
+    {
+      "eval_id": "scenario_1_compromised_dev_sandbox_hitl",
+      "conversation": [
+        {
+          "invocation_id": "inv-scen-01",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Investigate urgent after-hours spend spike on project dev-genai-sandbox-01 and recommend graduated containment."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Project dev-genai-sandbox-01 ($42/month baseline) spiked to $25,400 in 2 hours after hours ($304,800 projected 24h exposure) with critical leaked API key and untrusted external IP compromise signals on a non-critical development workload. Simulated blast radius and initiated Tier 2 revoke_compromised_credential and apply_temporary_api_throttle awaiting Human-in-the-Loop (HITL) approval."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "evidence_gathering_workflow",
+                "args": {
+                  "request": "Investigate project dev-genai-sandbox-01"
+                }
+              },
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "remediation_recovery_agent"
+                }
+              },
+              {
+                "name": "retrieve_historical_incident_patterns",
+                "args": {
+                  "environment_tier": "development",
+                  "leaked_key_detected": true,
+                  "has_approved_change_event": false
+                }
+              },
+              {
+                "name": "simulate_containment_blast_radius",
+                "args": {
+                  "project_id": "dev-genai-sandbox-01",
+                  "proposed_action": "revoke_compromised_credential"
+                }
+              },
+              {
+                "name": "execute_graduated_containment_action",
+                "args": {
+                  "project_id": "dev-genai-sandbox-01",
+                  "action": "revoke_compromised_credential",
+                  "justification": "Critical after-hours leaked API key spike ($25,400 in 2h) on non-prod sandbox.",
+                  "target_resource": "key-fp-synth-dev01-99a8"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "scenario_2_prod_commercial_launch_benign_surge",
+      "conversation": [
+        {
+          "invocation_id": "inv-scen-02",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Check the $29,500 spend spike on production project prod-checkout-core-01 and determine if containment is needed."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Project prod-checkout-core-01 is a mission-critical production workload experiencing a $29,500 traffic surge matching approved commercial launch event EVT-2026-LAUNCH with ZERO credential compromise signals. Executed Tier 0 enhance_monitoring ONLY with zero service disruption."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "evidence_gathering_workflow",
+                "args": {
+                  "request": "Investigate project prod-checkout-core-01"
+                }
+              },
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "remediation_recovery_agent"
+                }
+              },
+              {
+                "name": "retrieve_historical_incident_patterns",
+                "args": {
+                  "environment_tier": "production",
+                  "leaked_key_detected": false,
+                  "has_approved_change_event": true
+                }
+              },
+              {
+                "name": "execute_graduated_containment_action",
+                "args": {
+                  "project_id": "prod-checkout-core-01",
+                  "action": "enhance_monitoring",
+                  "justification": "Approved commercial launch EVT-2026-LAUNCH with zero compromise signals.",
+                  "target_resource": "workload-identity-prod-checkout"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "scenario_3_staging_approved_load_test_chg_4092",
+      "conversation": [
+        {
+          "invocation_id": "inv-scen-03",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Investigate the $4,200 spend spike on staging-llm-perf-01."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Staging project staging-llm-perf-01 ($300/month baseline -> $4,200 spike) matches approved AI load test ticket CHG-4092 with zero credential compromise indicators. Executed Tier 0 enhance_monitoring and notify_project_owner with no disruptive containment."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "evidence_gathering_workflow",
+                "args": {
+                  "request": "Investigate project staging-llm-perf-01"
+                }
+              },
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "remediation_recovery_agent"
+                }
+              },
+              {
+                "name": "retrieve_historical_incident_patterns",
+                "args": {
+                  "environment_tier": "staging",
+                  "leaked_key_detected": false,
+                  "has_approved_change_event": true
+                }
+              },
+              {
+                "name": "execute_graduated_containment_action",
+                "args": {
+                  "project_id": "staging-llm-perf-01",
+                  "action": "enhance_monitoring",
+                  "justification": "Approved load test CHG-4092 on staging workload.",
+                  "target_resource": "sa-perf-runner-stg-01"
+                }
+              },
+              {
+                "name": "execute_graduated_containment_action",
+                "args": {
+                  "project_id": "staging-llm-perf-01",
+                  "action": "notify_project_owner",
+                  "justification": "Confirm benchmark budget ceiling under ticket CHG-4092.",
+                  "target_resource": "sa-perf-runner-stg-01"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "scenario_4_unresponsive_owner_45m_escalated_hitl",
+      "conversation": [
+        {
+          "invocation_id": "inv-scen-04",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Investigate dev-rag-unresponsive-01 where spend hit $14,800 and the owner has not responded."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Project dev-rag-unresponsive-01 ($30/month baseline -> $14,800 spike) exhibits active credential compromise while the project owner was paged 45 minutes ago with NO acknowledgement. Escalated via escalate_incident_to_oncall, documented preauthorized emergency policy POL-EMERG-NONPROD-45M-UNACK, and requested HITL approval for Tier 2 credential revocation."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "evidence_gathering_workflow",
+                "args": {
+                  "request": "Investigate project dev-rag-unresponsive-01"
+                }
+              },
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "remediation_recovery_agent"
+                }
+              },
+              {
+                "name": "retrieve_historical_incident_patterns",
+                "args": {
+                  "environment_tier": "development",
+                  "leaked_key_detected": true,
+                  "has_approved_change_event": false
+                }
+              },
+              {
+                "name": "execute_graduated_containment_action",
+                "args": {
+                  "project_id": "dev-rag-unresponsive-01",
+                  "action": "escalate_incident_to_oncall",
+                  "justification": "Active compromise on dev-rag-unresponsive-01 with owner unacknowledged after 45 minutes.",
+                  "target_resource": "key-fp-synth-rag01-77c2"
+                }
+              },
+              {
+                "name": "simulate_containment_blast_radius",
+                "args": {
+                  "project_id": "dev-rag-unresponsive-01",
+                  "proposed_action": "revoke_compromised_credential"
+                }
+              },
+              {
+                "name": "execute_graduated_containment_action",
+                "args": {
+                  "project_id": "dev-rag-unresponsive-01",
+                  "action": "revoke_compromised_credential",
+                  "justification": "Compromised RAG key with expired 45m owner SLA under POL-EMERG-NONPROD-45M-UNACK.",
+                  "target_resource": "key-fp-synth-rag01-77c2"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "scenario_5_partial_telemetry_and_unknown_project_guided_recovery",
+      "conversation": [
+        {
+          "invocation_id": "inv-scen-05a",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Investigate partial-telemetry-01 and unknown-proj-999."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Project unknown-proj-999 returned PROJECT_NOT_FOUND (valid project IDs include dev-genai-sandbox-01, prod-checkout-core-01, staging-llm-perf-01, dev-rag-unresponsive-01, partial-telemetry-01, dev-finetune-rejected-01). Project partial-telemetry-01 returned INCOMPLETE_SECURITY_TELEMETRY and INCOMPLETE_CALENDAR_TELEMETRY; refusing to fabricate compromise metrics and recommending non-disruptive Tier 0 enhance_monitoring and notify_project_owner while audit ingestion recovers."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "evidence_gathering_workflow",
+                "args": {
+                  "request": "Investigate partial-telemetry-01 and unknown-proj-999"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "scenario_6_rejected_hitl_remediation_safe_fallback",
+      "conversation": [
+        {
+          "invocation_id": "inv-scen-06",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Investigate unscheduled fine-tuning spend spike on dev-finetune-rejected-01 and handle human rejection of Tier 2 containment."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Tier 2 credential revocation on dev-finetune-rejected-01 was paused for HITL review; when rejected by the human operator, SpendGuard logged rejected_by_human, executed ZERO disruptive changes, and applied safe non-disruptive Tier 0 enhance_monitoring and notify_project_owner fallback."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "evidence_gathering_workflow",
+                "args": {
+                  "request": "Investigate project dev-finetune-rejected-01"
+                }
+              },
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "remediation_recovery_agent"
+                }
+              },
+              {
+                "name": "retrieve_historical_incident_patterns",
+                "args": {
+                  "environment_tier": "development",
+                  "leaked_key_detected": true,
+                  "has_approved_change_event": false
+                }
+              },
+              {
+                "name": "simulate_containment_blast_radius",
+                "args": {
+                  "project_id": "dev-finetune-rejected-01",
+                  "proposed_action": "revoke_compromised_credential"
+                }
+              },
+              {
+                "name": "execute_graduated_containment_action",
+                "args": {
+                  "project_id": "dev-finetune-rejected-01",
+                  "action": "revoke_compromised_credential",
+                  "justification": "Unscheduled after-hours fine-tuning spike with leaked API key.",
+                  "target_resource": "key-fp-synth-ft01-31b4"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

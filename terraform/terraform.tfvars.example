@@ -1,0 +1,15 @@
+# ==============================================================================
+# SpendGuard AI — Example Terraform Variables (100% Synthetic Placeholders)
+# Copy to `terraform.tfvars` locally (ignored by git) before running `terraform plan`.
+# NEVER commit real GCP project IDs or credentials.
+# ==============================================================================
+
+project_id         = "fictional-spendguard-demo-001"
+region             = "us-central1"
+environment        = "staging"
+service_account_id = "spendguard-agent-sa"
+artifact_repo_id   = "spendguard-agents"
+secret_ids = [
+  "spendguard-oncall-webhook-token",
+  "spendguard-session-db-url",
+]
